@@ -1,4 +1,4 @@
-// Version 3.1.0 2026-10-08
+// Version 3.2.0 2026-12-11
 //
 // RibbonBuilder — builds a Revit ribbon tab from a .ribbon XML file that sits next to the add-in DLL.
 //
@@ -15,6 +15,9 @@
 //                   classname="Namespace.MyPaneUserControl" startshidden="true" />
 // The class must implement IDockablePaneProvider and have a constructor taking UIControlledApplication
 // (preferred) or no parameters. Commands find the pane by name: RibbonBuilder.TryGetDockablePane(name, out id).
+//
+// 3.2: <pulldownbuttons> accepts the same optional tooltip attributes as <button>:
+//     tooltip, longdescription, tooltipimage and contexthelp (all were silently ignored before).
 //
 // Only C# features available on .NET Framework 4.8 are used (no init accessors, records, ranges or
 // collection expressions), and every using is explicit so projects without implicit usings compile too.
@@ -66,7 +69,7 @@ namespace RevitRibbon_MainSourceCode
     /// </summary>
     public static class RibbonBuilder
     {
-        public const string Version = "3.1.0";
+        public const string Version = "3.2.0";
 
         /// <summary>
         /// Builds the ribbon described by the .ribbon file in <paramref name="ribbonFolder"/>.
@@ -844,6 +847,32 @@ namespace RevitRibbon_MainSourceCode
                 if (largeImage != null)
                     data.LargeImage = largeImage;
 
+                // 3.2: optional tooltip attributes, same names and behaviour as on <button>.
+                string tooltip = Attr(pulldown, XmlNames.Tooltip);
+                if (tooltip.Length > 0)
+                    data.ToolTip = tooltip;
+
+                string longDescription = Attr(pulldown, XmlNames.LongDescription);
+                if (longDescription.Length > 0)
+                    data.LongDescription = longDescription;
+
+                BitmapImage? tooltipImage = LoadImage(Attr(pulldown, XmlNames.TooltipImage), pulldown, XmlNames.TooltipImage);
+                if (tooltipImage != null)
+                    data.ToolTipImage = tooltipImage;
+
+                string help = Attr(pulldown, XmlNames.ContextHelp);
+                if (help.Length > 0)
+                {
+                    try
+                    {
+                        data.SetContextualHelp(new ContextualHelp(ContextualHelpType.Url, help));
+                    }
+                    catch (Exception ex)
+                    {
+                        Report(Describe(pulldown) + ": contexthelp \"" + help + "\" was rejected (" + ex.Message + ").");
+                    }
+                }
+
                 return data;
             }
 
@@ -1069,6 +1098,7 @@ namespace RevitRibbon_MainSourceCode
 
 
 ////////////////////////////////////////////
+// 3.2.0 2026-12-11 — <pulldownbuttons> reads tooltip, longdescription, tooltipimage and contexthelp (previously ignored) by Orlando Hernandez
 // 3.1.0 2026-10-08 — <dockablepane> element: registers IDockablePaneProvider panes from the .ribbon file (startshidden, TryGetDockablePane registry) by Orlando Hernandez
 // 3.0.0 2026-10-01 — hardened version Updated by Orlando Hernandez, options, single-file drop-in
 // 2.0.0 2024-08-22 - Original Version Created 06/01/21 by Alana Bianes

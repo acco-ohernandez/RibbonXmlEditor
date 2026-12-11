@@ -7,7 +7,7 @@ edited without recompiling (and without a developer, using the Ribbon XML Editor
 
 | | |
 |---|---|
-| **Version** | 3.1.0 (2026-10-08) |
+| **Version** | 3.2.0 (2026-12-11) |
 | **Revit** | 2023, 2024, 2025, 2026, 2027 |
 | **Frameworks** | net48, net8.0-windows, net10.0-windows (C# latest; no features missing on .NET Framework 4.8) |
 | **Dependencies** | `RevitAPIUI.dll` (the `Revit_All_Main_Versions_API_x64` NuGet) and WPF (`BitmapImage`) |
@@ -93,7 +93,7 @@ deployed on some machines, crash on a missing one. The Ribbon XML Editor always 
 | `slideoutpanel` | name | button | buttons hidden behind the panel title |
 | `radiobuttons` | name* | togglebutton | one toggle active at a time |
 | `button` | name*, classname*, text*, tooltip, image, largeimage, tooltipimage, contexthelp | | `classname` = full name of the `IExternalCommand`; `contexthelp` = http(s) URL |
-| `pulldownbuttons` | name*, image* | button | `image` is shown as the large image |
+| `pulldownbuttons` | name*, image*, tooltip, longdescription, tooltipimage, contexthelp | button | `image` is shown as the large image; the tooltip attributes need builder 3.2+ (older builders ignore them silently) |
 | `combobox` | name*, itemtext, longdescription, tooltip, tooltipimage | comboboxmember | |
 | `comboboxmember` | name*, text*, image, groupname | | members with the same `groupname` are listed together |
 | `textbox` | name*, prompttext, longdescription, image, showimage, tooltip, tooltipimage | | `showimage="true"` makes the image a clickable button |
@@ -232,4 +232,5 @@ with the wrong item count silently dropped the rest of the panel.
 | 1.0.0 | 2021-06-01 | Created by Alana Bianes |
 | 2.0.0 | 2024-08-22 | Combo box, text box, radio group, split and slide-out support |
 | 3.0.0 | 2026-10-01 | Rewritten as a hardened single-file drop-in: `BuildRibbon` + `RibbonBuildOptions` (file override, logging, combo/text-box events), tolerant attribute reading, per-item error reporting in one dialog, comments never count as items, indexed `PullDown2`/`SplitButton2` names, images loaded with `OnLoad` + `Freeze` so PNGs are not kept locked, relative image paths. `build_ribbon` kept as an obsolete alias. |
+| 3.2.0 | 2026-12-11 | `<pulldownbuttons>` reads `tooltip`, `longdescription`, `tooltipimage` and `contexthelp`, the same way `<button>` does. Earlier versions accepted the attributes in the XML but never passed them to Revit. |
 | 3.1.0 | 2026-10-08 | `<dockablepane>` element: registers `IDockablePaneProvider` panes declared in the `.ribbon` file (`name`, `guid`, `title`, `classname`, `startshidden`), reflection-resolved through the tab DLL's references, `TryGetDockablePane` / `GetDockablePane` / `GetDockablePaneProvider` registry, reuse of a guid another add-in already registered, hide-on-first-view. |

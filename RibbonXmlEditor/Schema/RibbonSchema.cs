@@ -116,6 +116,7 @@ public static class RibbonSchema
                 Name(hint: "Text shown on the pulldown."),
                 new AttributeDef("image", "Image (32x32)", FieldKind.ImagePath, true,
                     "Absolute path to a 32x32 PNG. Revit shows it as the pulldown's large image."),
+                Tooltip, LongDescription, TooltipImage, ContextHelp, // builder 3.2+
             },
             new[] { ElementKind.Button }, 1, Unbounded),
 

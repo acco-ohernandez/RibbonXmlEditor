@@ -50,7 +50,7 @@
     </stackeditems>
 
     <stackeditems>
-      <pulldownbuttons name="pulldown-name" image="C:\ACCORevit\ACCO\ACCORevit ADDINS\02-ACCORevit Ribbons\Images\A_16x16.png">
+      <pulldownbuttons name="pulldown-name" image="C:\ACCORevit\ACCO\ACCORevit ADDINS\02-ACCORevit Ribbons\Images\A_16x16.png" tooltip="" longdescription="" tooltipimage="" contexthelp="">
         <button name="PulldownButton1Name"
                 classname="RevitRibbon_MainSourceCode.Cmd_TestButton"
                 text="PulldownButton1"
